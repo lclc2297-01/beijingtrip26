@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 北京五日四夜家庭旅遊日程與地圖</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    /* 自訂捲軸樣式 */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* 確保 Leaflet Popup 樣式美觀圓潤 */
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.18), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+    }
+    .leaflet-popup-content {
+      margin: 0 !important;
+      width: 240px !important;
+    }
+    .leaflet-popup-tip {
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    /* 自訂數字圓點 Pin 樣式 */
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .custom-pin:hover {
+      transform: scale(1.18);
+    }
+    /* 住宿菱形標記 */
+    .hotel-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: #4C1D95;
+      color: #ffffff;
+      border: 2.5px solid #ffffff;
+      border-radius: 6px;
+      transform: rotate(45deg);
+      box-shadow: 0 3px 10px rgba(76, 29, 149, 0.45);
+    }
+    .hotel-pin span {
+      transform: rotate(-45deg);
+      font-size: 13px;
+      line-height: 1;
+    }
+    /* 確保手機上地圖與日程排列順暢 */
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-full mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-600 to-indigo-700 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+          京
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">
+            2026 北京五日四夜家庭旅遊日程與地圖
+          </h1>
+          <p class="text-xs text-slate-500">12月23日 – 12月27日 · 三代同堂專屬手冊</p>
+        </div>
+      </div>
+
+      <!-- 日期篩選按鈕列 -->
+      <div id="filter-bar" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 md:pb-0 no-scrollbar">
+        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-slate-900 text-white shadow-sm">
+          全部顯示
+        </button>
+        <button data-filter="day1" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100">
+          Day 1 · 12/23
+        </button>
+        <button data-filter="day2" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">
+          Day 2 · 12/24
+        </button>
+        <button data-filter="day3" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100">
+          Day 3 · 12/25
+        </button>
+        <button data-filter="day4" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100">
+          Day 4 · 12/26
+        </button>
+        <button data-filter="day5" class="filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100">
+          Day 5 · 12/27
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容區：手機上地圖下日程，桌面左日程右地圖 -->
+  <main class="flex flex-col-reverse lg:flex-row h-[calc(100vh-68px)] min-h-[600px]">
+    
+    <!-- 左側：清楚易明的日程時間軸 -->
+    <section class="w-full lg:w-[460px] xl:w-[500px] h-[55vh] lg:h-full overflow-y-auto custom-scroll bg-slate-50 border-t lg:border-t-0 lg:border-r border-slate-200 p-4 space-y-4">
+      
+      <!-- 住宿資訊摘要卡 -->
+      <div class="bg-gradient-to-r from-indigo-950 via-purple-900 to-slate-900 text-white rounded-2xl p-4 shadow-md cursor-pointer hover:opacity-95 transition" onclick="focusHotel()">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/15 text-[11px] font-medium mb-1.5">
+              <span>◆</span> 12月23日 – 12月27日 住宿（點此定位）
+            </div>
+            <h2 class="text-sm font-bold leading-snug">北京飯店 / 北京飯店諾金（王府井）</h2>
+            <div class="mt-2 space-y-1 text-xs text-purple-100">
+              <p>• <span class="font-semibold text-white">北京飯店諾金-王府井</span>：爺嫲叔</p>
+              <p>• <span class="font-semibold text-white">北京飯店</span>：龍一家</p>
+            </div>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-xl shrink-0">
+            🏨
+          </div>
+        </div>
+      </div>
+
+      <!-- 日程容器（由 JS 動態渲染） -->
+      <div id="itinerary-container" class="space-y-4 pb-8"></div>
+    </section>
+
+    <!-- 右側：互動式地圖 -->
+    <section class="w-full lg:flex-1 h-[45vh] lg:h-full relative bg-slate-200">
+      <div id="map"></div>
+
+      <!-- 地圖圖例浮動卡 -->
+      <div class="absolute bottom-4 left-3 sm:left-4 z-[400] bg-white/95 backdrop-blur-sm border border-slate-200 rounded-xl shadow-lg p-2.5 text-[11px] max-w-[210px]">
+        <div class="font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+          <span>路線顏色圖例</span>
+          <span class="text-slate-400 font-normal">點擊地標看詳情</span>
+        </div>
+        <div class="grid grid-cols-2 gap-x-3 gap-y-1">
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E11D48]"></span> Day 1 (12/23)</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span> Day 2 (12/24)</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span> Day 3 (12/25)</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#EA580C]"></span> Day 4 (12/26)</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7C3AED]"></span> Day 5 (12/27)</div>
+          <div class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rotate-45 rounded-[2px] bg-[#4C1D95] inline-block"></span> 住宿飯店</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ===========================
+    // 1. 旅遊資料定義
+    // ===========================
+    const HOTEL_DATA = {
+      id: 'hotel-main',
+      name: '北京飯店 / 北京飯店諾金-王府井',
+      coords: [39.9089, 116.4095],
+      note: '龍一家入住「北京飯店」；爺嫲叔入住「北京飯店諾金-王府井」。位於王府井大街南端，交通極為便利。'
+    };
+
+    const TRIP_DAYS = [
+      {
+        key: 'day1',
+        label: 'Day 1',
+        date: '12月23日（週三）',
+        title: '抵達北京 · 野生動物園 · 王府井夜遊',
+        color: '#E11D48', // 紅色
+        bgLight: 'bg-rose-50',
+        borderLight: 'border-rose-200',
+        textColor: 'text-rose-700',
+        stops: [
+          {
+            id: 'd1-1', num: 1, time: '11:30',
+            name: '北京大興國際機場 PKX',
+            coords: [39.5098, 116.4105],
+            note: '龍一家抵達大興機場，並於機場內享用午餐。',
+            badges: []
+          },
+          {
+            id: 'd1-2', num: 2, time: '14:00 - 17:00',
+            name: '北京野生動物園',
+            coords: [39.4981, 116.3323],
+            note: '午餐後前往北京野生動物園遊覽放電。',
+            badges: []
+          },
+          {
+            id: 'd1-3', num: 3, time: '17:05',
+            name: '北京首都國際機場 PEK',
+            coords: [40.0799, 116.6031],
+            note: '爺爺航班到京時間 17:05，隨後乘地鐵前往王府井會合。',
+            badges: [{ text: '爺爺抵達', type: 'info' }]
+          },
+          {
+            id: 'd1-4', num: 4, time: '18:30',
+            name: '北京飯店 / 諾金飯店',
+            coords: [39.9089, 116.4095],
+            note: '預計全員於酒店 Check-in 集合休息。',
+            badges: []
+          },
+          {
+            id: 'd1-5', num: 5, time: '19:00',
+            name: '璽源居涮肉（王府井店）',
+            coords: [39.9140, 116.4110],
+            note: '享用熱騰騰的北京傳統銅鍋涮肉晚餐。',
+            badges: []
+          },
+          {
+            id: 'd1-6', num: 6, time: '晚間',
+            name: '王府井大街',
+            coords: [39.9135, 116.4112],
+            note: '飯後夜遊王府井大街，感受北京冬夜氛圍。',
+            badges: []
+          }
+        ]
+      },
+      {
+        key: 'day2',
+        label: 'Day 2',
+        date: '12月24日（週四）',
+        title: '慕田峪長城 · 國家博物館 · 晚飯兵分兩路',
+        color: '#2563EB', // 藍色
+        bgLight: 'bg-blue-50',
+        borderLight: 'border-blue-200',
+        textColor: 'text-blue-700',
+        stops: [
+          {
+            id: 'd2-1', num: 1, time: '06:30',
+            name: '慕田峪長城',
+            coords: [40.4319, 116.5603],
+            note: '06:30 包車出發登長城，建議搭乘全封閉纜車上下，減少受寒。',
+            badges: [{ text: '包車出發', type: 'info' }]
+          },
+          {
+            id: 'd2-2', num: 2, time: '午餐',
+            name: '桃園農莊柴火雞柴火魚',
+            coords: [40.4220, 116.5850],
+            note: '位於懷柔區慕田峪附近，品嚐熱騰騰的柴火雞與柴火魚農家菜。',
+            badges: [],
+            link: {
+              label: '查看大眾點評',
+              url: 'https://www.dianping.com/search/keyword/2/0_%E6%A1%83%E5%9B%AD%E5%86%9C%E5%BA%84%E6%9F%B4%E7%81%AB%E9%B8%A1%E6%9F%B4%E7%81%AB%E9%B1%BC'
+            }
+          },
+          {
+            id: 'd2-3', num: 3, time: '14:00 - 17:00',
+            name: '中國國家博物館',
+            coords: [39.9055, 116.4014],
+            note: '17日下午/12已預約完成，室內暖氣充足。晚上 18:00 晚飯兵分兩路（龍與雅晚餐）。',
+            badges: [
+              { text: '✅ 已預約', type: 'success' },
+              { text: '晚飯兵分兩路', type: 'split' }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'day3',
+        label: 'Day 3',
+        date: '12月25日（週五）',
+        title: '故宮 · 下午兵分兩路（軍博 / 陶然亭冰雪節） · 同和居',
+        color: '#059669', // 翠綠色
+        bgLight: 'bg-emerald-50',
+        borderLight: 'border-emerald-200',
+        textColor: 'text-emerald-700',
+        stops: [
+          {
+            id: 'd3-1', num: 1, time: '09:00',
+            name: '故宮博物院',
+            coords: [39.9163, 116.3972],
+            note: '門票及導遊雅雅已備好，參觀完畢後午餐待定。',
+            badges: [
+              { text: '✅ 票+導遊備好', type: 'success' },
+              { text: '❓ 午餐待定', type: 'pending' }
+            ]
+          },
+          {
+            id: 'd3-2', num: 2, time: '下午',
+            name: '中國人民革命軍事博物館',
+            coords: [39.9088, 116.3228],
+            note: '【兵分兩路】爺爺嫲嫲前往參觀軍博飛機、坦克與歷史展覽。',
+            badges: [{ text: '兵分兩路：爺爺嫲嫲', type: 'split' }]
+          },
+          {
+            id: 'd3-3', num: 3, time: '下午',
+            name: '陶然亭公園（冰雪節）',
+            coords: [39.8742, 116.3820],
+            note: '【兵分兩路】小朋友一家體驗企鵝巡遊、大象滑梯及戲雪項目。',
+            badges: [{ text: '兵分兩路：小朋友一家', type: 'split' }]
+          },
+          {
+            id: 'd3-4', num: 4, time: '18:00',
+            name: '同和居',
+            coords: [39.9345, 116.3895],
+            note: '老字號魯菜晚餐，全員會合享用佳餚。',
+            badges: [{ text: '✅ 已book', type: 'success' }]
+          }
+        ]
+      },
+      {
+        key: 'day4',
+        label: 'Day 4',
+        date: '12月26日（週六）',
+        title: '天安門 / 影古裝 · 小米車廠（或備選） · 便宜坊烤鴨',
+        color: '#EA580C', // 橙色
+        bgLight: 'bg-orange-50',
+        borderLight: 'border-orange-200',
+        textColor: 'text-orange-700',
+        stops: [
+          {
+            id: 'd4-1', num: 1, time: '上午',
+            name: '天安門 / 毛主席紀念堂',
+            coords: [39.9035, 116.3979],
+            note: '【兵分兩路】爺爺嫲嫲參觀天安門及毛主席紀念堂；龍一家影古裝，另有節目。',
+            badges: [{ text: '兵分兩路', type: 'split' }]
+          },
+          {
+            id: 'd4-2', num: 2, time: '12:30',
+            name: '前門大街區域',
+            coords: [39.8980, 116.3980],
+            note: '全員於前門大街區域會合享用午餐（餐廳待定）。',
+            badges: [{ text: '❓ 午餐待定', type: 'pending' }]
+          },
+          {
+            id: 'd4-3', num: 3, time: '15:00',
+            name: '小米汽車工廠（亦莊）',
+            coords: [39.7750, 116.5200],
+            note: '已登記 15:00，視乎抽籤結果。若未中籤可改往備選景點：中國科學技術館或三輪車遊胡同參觀太姥姥最後故居（現七舅公七舅婆居住中）。',
+            badges: [{ text: '⏳ 視乎抽籤', type: 'warning' }]
+          },
+          {
+            id: 'd4-3b', num: '備', time: '下午備選',
+            name: '中國科學技術館 / 胡同太姥姥故居',
+            coords: [40.0040, 116.3990],
+            note: '若小米車廠未抽中，可改為參觀科學博物館，或搭三輪車遊胡同到太姥姥最後故居探訪七舅公七舅婆。',
+            badges: [{ text: '備選方案', type: 'info' }]
+          },
+          {
+            id: 'd4-4', num: 4, time: '18:30',
+            name: '便宜坊烤鴨（新街口店）',
+            coords: [39.9408, 116.3718],
+            note: '品嚐北京老字號燜爐烤鴨。',
+            badges: [],
+            link: {
+              label: '開啟高德地圖導航',
+              url: 'https://surl.amap.com/PjVib4K1v6Hb'
+            }
+          }
+        ]
+      },
+      {
+        key: 'day5',
+        label: 'Day 5',
+        date: '12月27日（週日）',
+        title: '王府井 / 冰雪節自由活動 · 返程香港',
+        color: '#7C3AED', // 紫色
+        bgLight: 'bg-violet-50',
+        borderLight: 'border-violet-200',
+        textColor: 'text-violet-700',
+        stops: [
+          {
+            id: 'd5-1', num: 1, time: '上午',
+            name: '王府井大街 / 冰雪節公園',
+            coords: [39.9135, 116.4112],
+            note: '上午活動待定：可以逛王府井找找驚喜，亦可能到另一個冰雪節公園玩；中午用餐待定。',
+            badges: [{ text: '❓ 活動/午餐待定', type: 'pending' }]
+          },
+          {
+            id: 'd5-2', num: 2, time: '16:15',
+            name: '北京大興國際機場 PKX',
+            coords: [39.5098, 116.4105],
+            note: '爺爺回程航班（16:15 起飛，建議提前 3 小時從市區出發）。',
+            badges: [{ text: '爺爺回程', type: 'info' }]
+          },
+          {
+            id: 'd5-3', num: 3, time: '16:45',
+            name: '北京首都國際機場 PEK',
+            coords: [40.0799, 116.6031],
+            note: '龍一家回程航班（16:45 起飛），愉快返程！',
+            badges: [{ text: '龍一家回程', type: 'info' }]
+          }
+        ]
+      }
+    ];
+
+    // 徽章樣式對應
+    function getBadgeHTML(badge) {
+      const styles = {
+        success: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        warning: 'bg-amber-100 text-amber-800 border-amber-200',
+        pending: 'bg-slate-100 text-slate-600 border-slate-200',
+        split:   'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+        info:    'bg-sky-100 text-sky-800 border-sky-200'
+      };
+      const cls = styles[badge.type] || styles.pending;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border ${cls}">${badge.text}</span>`;
+    }
+
+    // ===========================
+    // 2. 初始化 Leaflet 地圖
+    // ===========================
+    const map = L.map('map', {
+      zoomControl: true
+    }).setView([39.91, 116.41], 10);
+
+    // CartoDB Positron 淺色底圖（免 API Key）
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    // 儲存圖層與標記參考
+    const markersById = {};
+    const dayLayerGroups = {};
+    let hotelMarker = null;
+
+    // 加入住宿菱形標記
+    const hotelIcon = L.divIcon({
+      className: 'hotel-icon-wrapper',
+      html: `<div class="hotel-pin"><span>◆</span></div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+      popupAnchor: [0, -16]
+    });
+
+    hotelMarker = L.marker(HOTEL_DATA.coords, { icon: hotelIcon, zIndexOffset: 1000 })
+      .addTo(map)
+      .bindPopup(`
+        <div class="text-slate-800">
+          <div class="px-3.5 py-2 text-white font-bold text-xs flex items-center gap-1.5" style="background:#4C1D95;">
+            <span>◆ 住宿飯店</span>
+          </div>
+          <div class="p-3.5 space-y-1.5">
+            <h3 class="font-bold text-sm leading-snug">${HOTEL_DATA.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${HOTEL_DATA.note}</p>
+          </div>
+        </div>
+      `);
+
+    // 加入每日標記與路線
+    TRIP_DAYS.forEach(day => {
+      const group = L.layerGroup().addTo(map);
+      dayLayerGroups[day.key] = group;
+
+      const mainCoords = [];
+
+      day.stops.forEach(stop => {
+        // 備選點不連進主要虛線動線，避免路線混亂
+        if (stop.num !== '備') {
+          mainCoords.push(stop.coords);
+        }
+
+        const pinIcon = L.divIcon({
+          className: 'custom-pin-wrapper',
+          html: `<div class="custom-pin" style="background-color:${day.color};">${stop.num}</div>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -16]
+        });
+
+        const linkHTML = stop.link
+          ? `<a href="${stop.link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-blue-600 hover:underline">🔗 ${stop.link.label}</a>`
+          : '';
+
+        const badgesHTML = stop.badges.length
+          ? `<div class="flex flex-wrap gap-1 mt-1.5">${stop.badges.map(getBadgeHTML).join('')}</div>`
+          : '';
+
+        const marker = L.marker(stop.coords, { icon: pinIcon })
+          .bindPopup(`
+            <div class="text-slate-800">
+              <div class="px-3.5 py-2 text-white font-bold text-xs flex items-center justify-between" style="background:${day.color};">
+                <span>${day.label} · ${day.date.split('（')[0]}</span>
+                <span class="opacity-90">${stop.time}</span>
+              </div>
+              <div class="p-3.5">
+                <h3 class="font-bold text-sm text-slate-900 leading-snug">${stop.num}. ${stop.name}</h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${stop.note}</p>
+                ${badgesHTML}
+                ${linkHTML}
+              </div>
+            </div>
+          `);
+
+        marker.addTo(group);
+        markersById[stop.id] = { marker, dayKey: day.key, coords: stop.coords };
+      });
+
+      // 繪製每日動線（虛線）
+      if (mainCoords.length > 1) {
+        L.polyline(mainCoords, {
+          color: day.color,
+          weight: 3.5,
+          opacity: 0.78,
+          dashArray: '8, 7',
+          lineCap: 'round'
+        }).addTo(group);
+      }
+    });
+
+    // ===========================
+    // 3. 動態渲染左側日程表
+    // ===========================
+    const container = document.getElementById('itinerary-container');
+
+    function renderItinerary(activeFilter = 'all') {
+      container.innerHTML = '';
+
+      const daysToShow = activeFilter === 'all'
+        ? TRIP_DAYS
+        : TRIP_DAYS.filter(d => d.key === activeFilter);
+
+      daysToShow.forEach(day => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
+
+        const header = `
+          <div class="px-4 py-3 text-white flex items-center justify-between" style="background-color:${day.color};">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md">${day.label}</span>
+                <span class="text-sm font-bold">${day.date}</span>
+              </div>
+              <p class="text-xs text-white/90 mt-1">${day.title}</p>
+            </div>
+          </div>
+        `;
+
+        const stopsHTML = day.stops.map(stop => {
+          const badgesHTML = stop.badges.length
+            ? `<div class="flex flex-wrap gap-1 mt-1.5">${stop.badges.map(getBadgeHTML).join('')}</div>`
+            : '';
+
+          const linkHTML = stop.link
+            ? `<a href="${stop.link.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-2 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">
+                 <span>🔗</span> ${stop.link.label}
+               </a>`
+            : '';
+
+          return `
+            <div onclick="focusStop('${stop.id}')" class="p-3.5 hover:bg-slate-50 transition cursor-pointer flex gap-3 border-b last:border-b-0 border-slate-100 group">
+              <div class="shrink-0 flex flex-col items-center">
+                <div class="w-7 h-7 rounded-full text-white text-xs font-bold flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform" style="background-color:${day.color};">
+                  ${stop.num}
+                </div>
+                <span class="text-[10px] font-semibold text-slate-400 mt-1 text-center leading-tight max-w-[56px]">${stop.time}</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-sm font-bold text-slate-900 group-hover:text-indigo-700 transition leading-snug">${stop.name}</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${stop.note}</p>
+                ${badgesHTML}
+                ${linkHTML}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = header + `<div>${stopsHTML}</div>`;
+        container.appendChild(card);
+      });
+    }
+
+    // ===========================
+    // 4. 互動邏輯：點擊景點、篩選日期
+    // ===========================
+    let currentFilter = 'all';
+
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+
+      // 更新按鈕樣式
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const key = btn.getAttribute('data-filter');
+        if (key === filterKey) {
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-400', 'scale-[1.03]');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-400', 'scale-[1.03]');
+        }
+      });
+
+      // 更新地圖顯示圖層
+      const boundsCoords = [];
+      TRIP_DAYS.forEach(day => {
+        const group = dayLayerGroups[day.key];
+        if (filterKey === 'all' || filterKey === day.key) {
+          if (!map.hasLayer(group)) map.addLayer(group);
+          day.stops.forEach(s => boundsCoords.push(s.coords));
+        } else {
+          if (map.hasLayer(group)) map.removeLayer(group);
+        }
+      });
+
+      // 自動縮放到顯示範圍
+      if (boundsCoords.length > 0) {
+        const bounds = L.latLngBounds(boundsCoords);
+        map.fitBounds(bounds, { padding: [45, 45], maxZoom: 13 });
+      }
+
+      renderItinerary(filterKey);
+    }
+
+    window.focusStop = function(stopId) {
+      const ref = markersById[stopId];
+      if (!ref) return;
+
+      // 若目前篩選把該日隱藏了，先切換至該日
+      if (currentFilter !== 'all' && currentFilter !== ref.dayKey) {
+        setFilter(ref.dayKey);
+      }
+
+      map.flyTo(ref.coords, 14, { duration: 0.7 });
+      setTimeout(() => {
+        ref.marker.openPopup();
+      }, 720);
+    };
+
+    window.focusHotel = function() {
+      map.flyTo(HOTEL_DATA.coords, 15, { duration: 0.7 });
+      setTimeout(() => {
+        hotelMarker.openPopup();
+      }, 720);
+    };
+
+    // 綁定篩選按鈕事件
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setFilter(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // 初始載入
+    window.onload = function() {
+      setFilter('all');
+      setTimeout(() => map.invalidateSize(), 200);
+    };
+    window.addEventListener('resize', () => {
+      map.invalidateSize();
+    });
+  </script>
+</body>
+</html>
