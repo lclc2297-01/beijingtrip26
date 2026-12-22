@@ -523,16 +523,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         markersById[stop.id] = { marker, dayKey: day.key, coords: stop.coords };
       });
 
-      // 繪製每日動線（虛線）
-      if (mainCoords.length > 1) {
-        L.polyline(mainCoords, {
-          color: day.color,
-          weight: 3.5,
-          opacity: 0.78,
-          dashArray: '8, 7',
-          lineCap: 'round'
-        }).addTo(group);
-      }
+     
     });
 
     // ===========================
