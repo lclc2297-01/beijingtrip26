@@ -155,7 +155,7 @@
             </div>
             <h2 class="text-sm font-bold leading-snug">北京飯店 / 北京飯店諾金（王府井）</h2>
             <div class="mt-2 space-y-1 text-xs text-purple-100">
-              <p>• <span class="font-semibold text-white">北京飯店諾金-王府井</span>：爺嫲道(叔)</p>
+              <p>• <span class="font-semibold text-white">北京飯店諾金-王府井</span>：爺嫲叔</p>
               <p>• <span class="font-semibold text-white">北京飯店</span>：龍一家</p>
             </div>
           </div>
@@ -201,7 +201,7 @@
       id: 'hotel-main',
       name: '北京飯店 / 北京飯店諾金-王府井',
       coords: [39.9089, 116.4095],
-      note: '王府井南端，交通方便'
+      note: '龍一家入住「北京飯店」；爺嫲叔入住「北京飯店諾金-王府井」。位於王府井大街南端，交通極為便利。'
     };
 
     // ===========================
@@ -219,43 +219,634 @@
             id: 'd1-1', num: 1, time: '11:30',
             name: '北京大興國際機場 PKX',
             coords: [39.5098, 116.4105],
-            note: '龍一家抵京並午餐',
+            note: '龍一家抵達大興機場，並於機場內享用午餐。',
             badges: []
           },
           {
             id: 'd1-2', num: 2, time: '14:00 - 17:00',
             name: '北京野生動物園',
             coords: [39.4981, 116.3323],
-            note: '動物園放電遊覽',
+            note: '午餐後前往北京野生動物園遊覽放電。',
             badges: []
           },
           {
             id: 'd1-3', num: 3, time: '17:05',
             name: '北京首都國際機場 PEK',
             coords: [40.0799, 116.6031],
-            note: '爺爺抵京往王府井',
+            note: '爺爺航班到京時間 17:05，隨後乘地鐵前往王府井會合。',
             badges: [{ text: '爺爺抵達', type: 'info' }]
           },
           {
             id: 'd1-4', num: 4, time: '18:30',
             name: '北京飯店 / 諾金飯店',
             coords: [39.9089, 116.4095],
-            note: '酒店集合休息',
+            note: '預計全員於酒店 Check-in 集合休息。',
             badges: []
           },
           {
             id: 'd1-5', num: 5, time: '19:00',
             name: '璽源居涮肉（王府井店）',
             coords: [39.9140, 116.4110],
-            note: '傳統銅鍋涮肉晚餐',
+            note: '享用熱騰騰的北京傳統銅鍋涮肉晚餐。',
             badges: []
           },
           {
             id: 'd1-6', num: 6, time: '晚間',
             name: '王府井大街',
             coords: [39.9135, 116.4112],
-            note: '夜遊王府井大街',
+            note: '飯後夜遊王府井大街，感受北京冬夜氛圍。',
             badges: []
           }
         ]
       },
+      {
+        key: 'day2',
+        label: 'Day 2',
+        date: '12月24日（週四）',
+        title: '慕田峪長城 · 國家博物館 · 晚飯兵分兩路',
+        color: '#2563EB',
+        stops: [
+          {
+            id: 'd2-1', num: 1, time: '06:30',
+            name: '慕田峪長城',
+            coords: [40.4319, 116.5603],
+            note: '06:30 包車出發登長城，建議搭乘全封閉纜車上下，減少受寒。',
+            badges: [{ text: '包車出發', type: 'info' }]
+          },
+          {
+            id: 'd2-2', num: 2, time: '午餐',
+            name: '桃園農莊柴火雞柴火魚',
+            coords: [40.4220, 116.5850],
+            note: '位於懷柔區慕田峪附近，品嚐熱騰騰的柴火雞與柴火魚農家菜。',
+            badges: [],
+            link: {
+              label: '查看大眾點評',
+              url: 'https://www.dianping.com/search/keyword/2/0_%E6%A1%83%E5%9B%AD%E5%86%9C%E5%BA%84%E6%9F%B4%E7%81%AB%E9%B8%A1%E6%9F%B4%E7%81%AB%E9%B1%BC'
+            }
+          },
+          {
+            id: 'd2-3', num: 3, time: '14:00 - 17:00',
+            name: '中國國家博物館',
+            coords: [39.9055, 116.4014],
+            note: '17日下午/12已預約完成，室內暖氣充足。晚上 18:00 晚飯兵分兩路（龍與雅晚餐）。',
+            badges: [
+              { text: '✅ 已預約', type: 'success' },
+              { text: '晚飯兵分兩路', type: 'split' }
+            ]
+          }
+        ]
+      },
+      {
+        key: 'day3',
+        label: 'Day 3',
+        date: '12月25日（週五）',
+        title: '故宮 · 都一處午餐 · 下午兵分兩路 · 同和居(月壇店)',
+        color: '#059669',
+        stops: [
+          {
+            id: 'd3-1', num: 1, time: '09:00',
+            name: '故宮博物院',
+            coords: [39.9163, 116.3972],
+            note: '門票及導遊雅雅已備好，上午遊覽紫禁城。',
+            badges: [{ text: '✅ 票+導遊備好', type: 'success' }]
+          },
+          {
+            id: 'd3-1b', num: 2, time: '13:00',
+            name: '都一處燒麥（前門店）',
+            coords: [39.8981, 116.3975],
+            note: '前門大街午餐（暫定都一處前門店），老字號手工燒麥。地址：東城區前門大街38號。',
+            badges: [{ text: '暫定午餐', type: 'warning' }],
+            link: {
+              label: '開啟高德地圖導航',
+              url: 'https://surl.amap.com/2FtiYwoeHbq1'
+            }
+          },
+          {
+            id: 'd3-2', num: 3, time: '下午',
+            name: '中國人民革命軍事博物館',
+            coords: [39.9088, 116.3228],
+            note: '【兵分兩路】爺爺嫲嫲前往參觀軍博飛機、坦克與歷史展覽。',
+            badges: [{ text: '兵分兩路：爺爺嫲嫲', type: 'split' }]
+          },
+          {
+            id: 'd3-3', num: 4, time: '下午',
+            name: '陶然亭公園（冰雪節）',
+            coords: [39.8742, 116.3820],
+            note: '【兵分兩路】小朋友一家體驗企鵝巡遊、大象滑梯及戲雪項目。',
+            badges: [{ text: '兵分兩路：小朋友一家', type: 'split' }]
+          },
+          {
+            id: 'd3-4', num: 5, time: '18:00',
+            name: '同和居（月壇南街店）',
+            coords: [39.9145, 116.3455],
+            note: '老字號魯菜晚餐，全員會合。地址：北京市西城區月壇南街甲71-5（郵編：100045）。',
+            badges: [{ text: '✅ 已book', type: 'success' }],
+            link: {
+              label: '查看大眾點評',
+              url: 'https://www.dianping.com/shop/iaa3O6129loh86Bo?response_code=2e72d21127044b07a5585ae8761a66ab&request_code=d94692a1c684421f8f4fd73a553400c7&responseCode=2e72d21127044b07a5585ae8761a66ab&requestCode=d94692a1c684421f8f4fd73a553400c7'
+            }
+          }
+        ]
+      },
+      {
+        key: 'day4',
+        label: 'Day 4',
+        date: '12月26日（週六）',
+        title: '天安門 / 影古裝 · 小米車廠（或備選） · 便宜坊烤鴨',
+        color: '#EA580C',
+        stops: [
+          {
+            id: 'd4-1', num: 1, time: '上午',
+            name: '天安門 / 毛主席紀念堂',
+            coords: [39.9035, 116.3979],
+            note: '【兵分兩路】爺爺嫲嫲參觀天安門及毛主席紀念堂；龍一家影古裝，另有節目。',
+            badges: [{ text: '兵分兩路', type: 'split' }]
+          },
+          {
+            id: 'd4-2', num: 2, time: '12:30',
+            name: '前門大街區域',
+            coords: [39.8980, 116.3980],
+            note: '全員於前門大街區域會合享用午餐（餐廳待定）。',
+            badges: [{ text: '❓ 午餐待定', type: 'pending' }]
+          },
+          {
+            id: 'd4-3', num: 3, time: '15:00',
+            name: '小米汽車工廠（亦莊）',
+            coords: [39.7750, 116.5200],
+            note: '已登記 15:00，視乎抽籤結果。若未中籤可改往備選景點：中國科學技術館或三輪車遊胡同參觀太姥姥最後故居（現七舅公七舅婆居住中）。',
+            badges: [{ text: '⏳ 視乎抽籤', type: 'warning' }]
+          },
+          {
+            id: 'd4-3b', num: '備', time: '下午備選',
+            name: '中國科學技術館 / 胡同太姥姥故居',
+            coords: [40.0040, 116.3990],
+            note: '若小米車廠未抽中，可改為參觀科學博物館，或搭三輪車遊胡同到太姥姥最後故居探訪七舅公七舅婆。',
+            badges: [{ text: '備選方案', type: 'info' }]
+          },
+          {
+            id: 'd4-4', num: 4, time: '18:30',
+            name: '便宜坊烤鴨（新街口店）',
+            coords: [39.9408, 116.3718],
+            note: '品嚐北京老字號燜爐烤鴨。',
+            badges: [],
+            link: {
+              label: '開啟高德地圖導航',
+              url: 'https://surl.amap.com/PjVib4K1v6Hb'
+            }
+          }
+        ]
+      },
+      {
+        key: 'day5',
+        label: 'Day 5',
+        date: '12月27日（週日）',
+        title: '王府井 / 冰雪節自由活動 · 返程香港',
+        color: '#7C3AED',
+        stops: [
+          {
+            id: 'd5-1', num: 1, time: '上午',
+            name: '王府井大街 / 冰雪節公園',
+            coords: [39.9135, 116.4112],
+            note: '上午活動待定：可以逛王府井找找驚喜，亦可能到另一個冰雪節公園玩；中午用餐待定。',
+            badges: [{ text: '❓ 活動/午餐待定', type: 'pending' }]
+          },
+          {
+            id: 'd5-2', num: 2, time: '16:15',
+            name: '北京大興國際機場 PKX',
+            coords: [39.5098, 116.4105],
+            note: '爺爺回程航班（16:15 起飛，建議提前 3 小時從市區出發）。',
+            badges: [{ text: '爺爺回程', type: 'info' }]
+          },
+          {
+            id: 'd5-3', num: 3, time: '16:45',
+            name: '北京首都國際機場 PEK',
+            coords: [40.0799, 116.6031],
+            note: '龍一家回程航班（16:45 起飛），愉快返程！',
+            badges: [{ text: '龍一家回程', type: 'info' }]
+          }
+        ]
+      }
+    ];
+
+    // ===========================
+    // 3. 「好去處」清單（可隨時在此增刪或修改）
+    // ===========================
+    const FAVORITES_LIST = [
+      // ---- 包子 / 餃子 / 燒麥 ----
+      { id: 'fav-1', name: '都一處燒麥（前門店）', category: '包子/燒麥', address: '東城區前門大街38號', coords: [39.8981, 116.3975], note: '百年老字號燒麥館，已暫定為 12/25 午餐。', link: { label: '高德地圖', url: 'https://surl.amap.com/2FtiYwoeHbq1' } },
+      { id: 'fav-2', name: '二友居（西四店）', category: '包子/燒麥', address: '西城區西四南大街14號（近缸瓦市）', coords: [39.9212, 116.3728], note: '老北京肉餅與包子老字號，性價比高。' },
+      { id: 'fav-3', name: '安內老馬燒麥（安定門內大街店）', category: '包子/燒麥', address: '東城區安定門內大街（近地鐵安定門站）', coords: [39.9435, 116.4085], note: '清真老店，羊肉大蔥燒麥頗受歡迎。' },
+      { id: 'fav-4', name: '繆家婆包子鋪（北新橋店）', category: '包子/燒麥', address: '東城區東直門內大街／北新橋一帶', coords: [39.9410, 116.4170], note: '地道家常包子鋪，近北新橋地鐵站。' },
+
+      // ---- 熟食 / 醬貨 / 滷味 ----
+      { id: 'fav-5', name: '月盛齋（牛街店）', category: '熟食/滷味', address: '西城區牛街輸入胡同口／牛街14號', coords: [39.8835, 116.3645], note: '知名清真醬牛肉、燒羊肉老字號。' },
+      { id: 'fav-6', name: '月盛齋（前門店）', category: '熟食/滷味', address: '東城區前門大街23號', coords: [39.8986, 116.3982], note: '位於前門大街，適合順路買手信熟食。' },
+      { id: 'fav-7', name: '天福號（西直門總店）', category: '熟食/滷味', address: '西城區西直門外大街／西直門內大街一帶', coords: [39.9405, 116.3560], note: '百年老字號，必試招牌醬肘子。' },
+      { id: 'fav-8', name: '醬肘曹熟食（廣渠門店）', category: '熟食/滷味', address: '東城區廣渠門內大街一帶', coords: [39.8935, 116.4410], note: '人氣社區醬肉熟食鋪。' },
+      { id: 'fav-9', name: '厚味醬肉坊（稻香湖路店）', category: '熟食/滷味', address: '海淀區稻香湖路一帶（西北郊）', coords: [40.0680, 116.1850], note: '海淀區知名醬肉坊，距離市區較遠。' },
+      { id: 'fav-10', name: '大紅門肉食（連鎖店）', category: '熟食/滷味', address: '北京市內多家分店（示範：崇文門菜市場一帶）', coords: [39.8965, 116.4185], note: '連鎖肉食老字號，各大商超及菜場常見。' },
+
+      // ---- 炸醬麵 ----
+      { id: 'fav-11', name: '方磚廠69號炸醬麵（前門首店）', category: '炸醬麵', address: '東城區前門大街／大柵欄一帶', coords: [39.8968, 116.3965], note: '米其林必比登推薦炸醬麵，人氣極高。' },
+      { id: 'fav-12', name: '海碗居（增光路總店）', category: '炸醬麵', address: '海淀區增光路11號', coords: [39.9278, 116.3270], note: '老北京京味兒炸醬麵名店，服務有特色。' },
+      { id: 'fav-13', name: '一碗居老北京炸醬麵（蒲芳路店）', category: '炸醬麵', address: '豐台區方莊蒲芳路', coords: [39.8635, 116.4250], note: '方莊一帶口碑不錯的傳統炸醬麵。' },
+      { id: 'fav-14', name: '鍋兒挑麵館（東四北大街店）', category: '炸醬麵', address: '東城區東四北大街', coords: [39.9325, 116.4175], note: '近張自忠路／東四，招牌炸醬麵與炒肝。' },
+      { id: 'fav-15', name: '四季民福炸醬麵館（前門廊坊二條店）', category: '炸醬麵', address: '西城區前門廊坊二條', coords: [39.8955, 116.3950], note: '四季民福旗下炸醬麵專門店，環境整潔。' },
+
+      // ---- 小吃 ----
+      { id: 'fav-16', name: '護國寺小吃（護國寺總店）', category: '小吃', address: '西城區護國寺大街93號', coords: [39.9332, 116.3735], note: '豆汁、焦圈、艾窩窩、豌豆黃一站式試齊。' },
+      { id: 'fav-17', name: '牛街洪記小吃店（牛街總店）', category: '小吃', address: '西城區牛街12號', coords: [39.8838, 116.3642], note: '清真小吃名店，推薦牛肉粒、年糕、糖卷果。' },
+      { id: 'fav-18', name: '吳裕泰（連鎖・花茶冰淇淋）', category: '小吃', address: '東城區王府井大街／前門大街均設分店', coords: [39.9142, 116.4110], note: '必試茉莉花茶及抹茶雪糕筒（標記為王府井店）。' },
+      { id: 'fav-19', name: '錦芳小吃（前門店）', category: '小吃', address: '東城區前門大街', coords: [39.8975, 116.3978], note: '奶油炸糕、麵茶與湯圓元宵聞名。' },
+
+      // ---- 奶茶（連鎖代表分店） ----
+      { id: 'fav-20', name: '隆延茶鋪（連鎖）', category: '奶茶', address: '北京市多家商圈分店（示範：前門／王府井周邊）', coords: [39.9125, 116.4105], note: '連鎖茶飲，可於高德搜尋最近分店。' },
+      { id: 'fav-21', name: '煮葉（連鎖）', category: '奶茶', address: '東城區王府井銀泰in88／東方新天地周邊', coords: [39.9102, 116.4138], note: '原葉現泡茶飲連鎖，環境舒適適合休息。' },
+      { id: 'fav-22', name: '李茶的茶（連鎖）', category: '奶茶', address: '朝陽區三里屯／市內多個商場設店', coords: [39.9365, 116.4545], note: '連鎖茶飲品牌，可於高德搜尋最近分店。' },
+      { id: 'fav-23', name: '順時而飲（連鎖）', category: '奶茶', address: '北京市多家分店（示範：東城區商圈）', coords: [39.9180, 116.4130], note: '主打節氣養生茶飲，適合長輩與親子。' },
+
+      // ---- 麵包 / 甜點 / 糕團 ----
+      { id: 'fav-24', name: '三元梅園（連鎖）', category: '甜點/糕團', address: '東城區王府井／前門大街均設分店', coords: [39.8990, 116.3980], note: '宮廷奶酪、雙皮奶與杏仁豆腐名店。' },
+      { id: 'fav-25', name: '茶餅齋（鼓樓店）', category: '甜點/糕團', address: '東城區鼓樓東大街一帶', coords: [39.9402, 116.3995], note: '主打手工茶餅與中式茶點，近南鑼鼓巷／鼓樓。' },
+      { id: 'fav-26', name: '百年義利（連鎖）', category: '甜點/糕團', address: '北京市區多間門店（示範：前門／崇文門一帶）', coords: [39.8950, 116.4040], note: '老北京果子麵包與北冰洋汽水代表店。' },
+      { id: 'fav-27', name: '紅花點心局（護國寺店）', category: '甜點/糕團', address: '西城區護國寺大街一帶', coords: [39.9336, 116.3742], note: '高人氣中式酥點與排隊糕餅店。' },
+
+      // ---- 二環內・皇城中軸區 ----
+      { id: 'fav-28', name: '天安門廣場', category: '歷史地標', address: '東城區東長安街', coords: [39.9055, 116.3976], note: '皇城中軸區必訪經典地標（需實名預約）。' },
+      { id: 'fav-29', name: '景山公園', category: '公園', address: '西城區景山西街44號', coords: [39.9255, 116.3965], note: '故宮北門對面，登萬春亭俯瞰紫禁城全景。' },
+      { id: 'fav-30', name: '天壇公園', category: '歷史地標', address: '東城區天壇內東里7號', coords: [39.8822, 116.4066], note: '世界文化遺產，祈年殿宏偉壯觀，園區平坦好行。' },
+
+      // ---- 二環內・老城胡同區 ----
+      { id: 'fav-31', name: '什剎海', category: '胡同/老街', address: '西城區羊房胡同／前海一帶', coords: [39.9400, 116.3855], note: '冬季湖面有冰場，適合胡同漫步與三輪車遊。' },
+      { id: 'fav-32', name: '鼓樓 / 鐘樓', category: '歷史地標', address: '東城區鐘樓灣胡同臨字9號', coords: [39.9406, 116.3960], note: '中軸線北端地標，周邊拍照與慢逛氛圍極佳。' },
+      { id: 'fav-33', name: '南鑼鼓巷', category: '胡同/老街', address: '東城區南鑼鼓巷', coords: [39.9369, 116.4030], note: '經典老北京胡同商業街，特色小店與小吃林立。' },
+      { id: 'fav-34', name: '雍和宮', category: '歷史地標', address: '東城區雍和宮大街12號', coords: [39.9472, 116.4173], note: '北京知名藏傳佛教寺院，香火鼎盛。' },
+      { id: 'fav-35', name: '國子監街', category: '胡同/老街', address: '東城區國子監街', coords: [39.9462, 116.4135], note: '緊鄰雍和宮，古色古香，適合 Citywalk 拍照。' },
+
+      // ---- 二環-三環・城市生活區 ----
+      { id: 'fav-36', name: '三里屯', category: '商圈/購物', address: '朝陽區三里屯路', coords: [39.9355, 116.4540], note: '時尚購物與餐飲商圈（太古里）。' },
+      { id: 'fav-37', name: '北京動物園', category: '公園', address: '西城區西直門外大街137號', coords: [39.9408, 116.3358], note: '親子必去，可看大熊貓萌蘭及海洋館。' },
+      { id: 'fav-38', name: '地壇公園', category: '公園', address: '東城區安定門外大街2號', coords: [39.9542, 116.4150], note: '環境清幽寬敞，適合長輩與小孩輕鬆散步。' },
+      { id: 'fav-39', name: '玉淵潭公園', category: '公園', address: '海淀區西三環中路10號', coords: [39.9158, 116.3208], note: '市區大型公園，近軍事博物館，冬季常有冰雪活動。' },
+
+      // ---- 三環-四環・城市休閒區 ----
+      { id: 'fav-40', name: '朝陽公園', category: '公園', address: '朝陽區朝陽公園南路1號', coords: [39.9445, 116.4820], note: '北京市內大型生態公園，適合親子放電。' },
+      { id: 'fav-41', name: '藍色港灣（SOLANA）', category: '商圈/購物', address: '朝陽區朝陽公園路6號', coords: [39.9482, 116.4755], note: '歐陸風情商區，冬季常有燈光節裝置。' },
+      { id: 'fav-42', name: '亮馬河', category: '公園', address: '朝陽區亮馬河國際風情水岸', coords: [39.9475, 116.4620], note: '適合傍晚河岸散步賞夜景，連接三里屯與藍色港灣。' },
+      { id: 'fav-43', name: '中國科學技術館', category: '博物館/高校', address: '朝陽區北辰東路5號', coords: [40.0040, 116.3990], note: '親子互動體驗極佳（需提前預約）。' },
+
+      // ---- 四環-五環・園林高校區 ----
+      { id: 'fav-44', name: '頤和園', category: '公園', address: '海淀區新建宮門路19號', coords: [39.9999, 116.2755], note: '皇家園林典範，昆明湖與萬壽山景致絕佳。' },
+      { id: 'fav-45', name: '圓明園', category: '歷史地標', address: '海淀區清華西路28號', coords: [40.0080, 116.2980], note: '大型歷史遺址公園，適合慢步參觀。' },
+      { id: 'fav-46', name: '北京大學', category: '博物館/高校', address: '海淀區頤和園路5號', coords: [39.9869, 116.3059], note: '未名湖與博雅塔名校風光（需提前預約入校）。' },
+      { id: 'fav-47', name: '清華大學', category: '博物館/高校', address: '海淀區雙清路30號', coords: [39.9997, 116.3264], note: '中國頂尖學府（需提前預約入校）。' },
+      { id: 'fav-48', name: '鳥巢（國家體育場）/ 水立方', category: '歷史地標', address: '朝陽區國家體育場南路1號', coords: [39.9929, 116.3965], note: '奧運經典建築，冬季亦設有大型歡樂冰雪季。' },
+
+      // ---- 五環外・近郊遠郊區 ----
+      { id: 'fav-49', name: '八達嶺長城', category: '歷史地標', address: '延慶區G6京藏高速58號出口', coords: [40.3598, 116.0138], note: '最知名長城段，可搭高鐵往返，但人流較多。' },
+      { id: 'fav-50', name: '古北水鎮', category: '胡同/老街', address: '密雲區古北口鎮司馬台村', coords: [40.6540, 117.2720], note: '長城腳下的北方水鄉度假區，建議留足一整天。' },
+      { id: 'fav-51', name: '北京環球度假區', category: '公園', address: '通州區環球大道1號', coords: [39.8555, 116.6820], note: '大型主題樂園，適合單獨安排一整天遊玩。' }
+    ];
+
+    function getBadgeHTML(badge) {
+      const styles = {
+        success: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        warning: 'bg-amber-100 text-amber-800 border-amber-200',
+        pending: 'bg-slate-100 text-slate-600 border-slate-200',
+        split:   'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+        info:    'bg-sky-100 text-sky-800 border-sky-200'
+      };
+      const cls = styles[badge.type] || styles.pending;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border ${cls}">${badge.text}</span>`;
+    }
+
+    // ===========================
+    // 4. 初始化 Leaflet 地圖（OpenStreetMap 免 API Key）
+    // ===========================
+    const map = L.map('map', { zoomControl: true }).setView([39.91, 116.41], 11);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const markersById = {};
+    const favMarkersById = {};
+    const dayLayerGroups = {};
+    const favLayerGroup = L.layerGroup(); // 預設在「好去處」模式或需要時顯示
+
+    // 住宿菱形標記
+    const hotelIcon = L.divIcon({
+      className: 'hotel-icon-wrapper',
+      html: `<div class="hotel-pin"><span>◆</span></div>`,
+      iconSize: [28, 28],
+      iconAnchor: [14, 14],
+      popupAnchor: [0, -16]
+    });
+
+    const hotelMarker = L.marker(HOTEL_DATA.coords, { icon: hotelIcon, zIndexOffset: 1000 })
+      .addTo(map)
+      .bindPopup(`
+        <div class="text-slate-800">
+          <div class="px-3.5 py-2 text-white font-bold text-xs flex items-center gap-1.5" style="background:#4C1D95;">
+            <span>◆ 住宿飯店</span>
+          </div>
+          <div class="p-3.5 space-y-1.5">
+            <h3 class="font-bold text-sm leading-snug">${HOTEL_DATA.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${HOTEL_DATA.note}</p>
+          </div>
+        </div>
+      `);
+
+    // 加入每日標記（已移除點位間虛線）
+    TRIP_DAYS.forEach(day => {
+      const group = L.layerGroup().addTo(map);
+      dayLayerGroups[day.key] = group;
+
+      day.stops.forEach(stop => {
+        const pinIcon = L.divIcon({
+          className: 'custom-pin-wrapper',
+          html: `<div class="custom-pin" style="background-color:${day.color};">${stop.num}</div>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+          popupAnchor: [0, -16]
+        });
+
+        const linkHTML = stop.link
+          ? `<a href="${stop.link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-blue-600 hover:underline">🔗 ${stop.link.label}</a>`
+          : '';
+
+        const badgesHTML = stop.badges.length
+          ? `<div class="flex flex-wrap gap-1 mt-1.5">${stop.badges.map(getBadgeHTML).join('')}</div>`
+          : '';
+
+        const marker = L.marker(stop.coords, { icon: pinIcon })
+          .bindPopup(`
+            <div class="text-slate-800">
+              <div class="px-3.5 py-2 text-white font-bold text-xs flex items-center justify-between" style="background:${day.color};">
+                <span>${day.label} · ${day.date.split('（')[0]}</span>
+                <span class="opacity-90">${stop.time}</span>
+              </div>
+              <div class="p-3.5">
+                <h3 class="font-bold text-sm text-slate-900 leading-snug">${stop.num}. ${stop.name}</h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${stop.note}</p>
+                ${badgesHTML}
+                ${linkHTML}
+              </div>
+            </div>
+          `);
+
+        marker.addTo(group);
+        markersById[stop.id] = { marker, dayKey: day.key, coords: stop.coords };
+      });
+    });
+
+    // 加入「好去處」星形標記
+    FAVORITES_LIST.forEach(fav => {
+      const favIcon = L.divIcon({
+        className: 'fav-pin-wrapper',
+        html: `<div class="fav-pin">★</div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14]
+      });
+
+      const linkHTML = fav.link
+        ? `<a href="${fav.link.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-blue-600 hover:underline">🔗 ${fav.link.label}</a>`
+        : '';
+
+      const marker = L.marker(fav.coords, { icon: favIcon })
+        .bindPopup(`
+          <div class="text-slate-800">
+            <div class="px-3.5 py-2 text-white font-bold text-xs flex items-center justify-between" style="background:#D97706;">
+              <span>★ 好去處</span>
+              <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px]">${fav.category}</span>
+            </div>
+            <div class="p-3.5">
+              <h3 class="font-bold text-sm text-slate-900 leading-snug">${fav.name}</h3>
+              <p class="text-[11px] text-slate-500 mt-1">📍 ${fav.address}</p>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${fav.note}</p>
+              ${linkHTML}
+            </div>
+          </div>
+        `);
+
+      favMarkersById[fav.id] = { marker, fav };
+    });
+
+    // ===========================
+    // 5. 渲染左側面板（行程 / 好去處）
+    // ===========================
+    const container = document.getElementById('itinerary-container');
+    let currentFilter = 'all';
+    let currentFavCategory = '全部';
+
+    function renderItinerary(activeFilter = 'all') {
+      container.innerHTML = '';
+
+      if (activeFilter === 'favs') {
+        renderFavoritesPanel();
+        return;
+      }
+
+      const daysToShow = activeFilter === 'all'
+        ? TRIP_DAYS
+        : TRIP_DAYS.filter(d => d.key === activeFilter);
+
+      daysToShow.forEach(day => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden';
+
+        const header = `
+          <div class="px-4 py-3 text-white flex items-center justify-between" style="background-color:${day.color};">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-md">${day.label}</span>
+                <span class="text-sm font-bold">${day.date}</span>
+              </div>
+              <p class="text-xs text-white/90 mt-1">${day.title}</p>
+            </div>
+          </div>
+        `;
+
+        const stopsHTML = day.stops.map(stop => {
+          const badgesHTML = stop.badges.length
+            ? `<div class="flex flex-wrap gap-1 mt-1.5">${stop.badges.map(getBadgeHTML).join('')}</div>`
+            : '';
+
+          const linkHTML = stop.link
+            ? `<a href="${stop.link.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-2 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-medium text-slate-700 transition">
+                 <span>🔗</span> ${stop.link.label}
+               </a>`
+            : '';
+
+          return `
+            <div onclick="focusStop('${stop.id}')" class="p-3.5 hover:bg-slate-50 transition cursor-pointer flex gap-3 border-b last:border-b-0 border-slate-100 group">
+              <div class="shrink-0 flex flex-col items-center">
+                <div class="w-7 h-7 rounded-full text-white text-xs font-bold flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform" style="background-color:${day.color};">
+                  ${stop.num}
+                </div>
+                <span class="text-[10px] font-semibold text-slate-400 mt-1 text-center leading-tight max-w-[56px]">${stop.time}</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-sm font-bold text-slate-900 group-hover:text-indigo-700 transition leading-snug">${stop.name}</h3>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${stop.note}</p>
+                ${badgesHTML}
+                ${linkHTML}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = header + `<div>${stopsHTML}</div>`;
+        container.appendChild(card);
+      });
+    }
+
+    function renderFavoritesPanel() {
+      const categories = ['全部', ...new Set(FAVORITES_LIST.map(f => f.category))];
+      const filtered = currentFavCategory === '全部'
+        ? FAVORITES_LIST
+        : FAVORITES_LIST.filter(f => f.category === currentFavCategory);
+
+      // 更新地圖上的好去處標記
+      favLayerGroup.clearLayers();
+      const boundsCoords = [];
+      filtered.forEach(fav => {
+        favMarkersById[fav.id].marker.addTo(favLayerGroup);
+        boundsCoords.push(fav.coords);
+      });
+      if (!map.hasLayer(favLayerGroup)) favLayerGroup.addTo(map);
+      if (boundsCoords.length > 0) {
+        map.fitBounds(L.latLngBounds(boundsCoords), { padding: [45, 45], maxZoom: 13 });
+      }
+
+      const catButtons = categories.map(cat => {
+        const active = cat === currentFavCategory
+          ? 'bg-amber-600 text-white border-amber-600'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-amber-50';
+        return `<button onclick="setFavCategory('${cat}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap transition ${active}">${cat}</button>`;
+      }).join('');
+
+      const listHTML = filtered.map(fav => {
+        const linkHTML = fav.link
+          ? `<a href="${fav.link.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700">🔗 ${fav.link.label}</a>`
+          : '';
+        return `
+          <div onclick="focusFav('${fav.id}')" class="p-3 hover:bg-amber-50/50 transition cursor-pointer flex gap-3 border-b last:border-b-0 border-slate-100 group">
+            <div class="shrink-0 w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">★</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h3 class="text-sm font-bold text-slate-900 group-hover:text-amber-800 transition leading-snug">${fav.name}</h3>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold">${fav.category}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">📍 ${fav.address}</p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">${fav.note}</p>
+              ${linkHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const card = document.createElement('div');
+      card.className = 'bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden';
+      card.innerHTML = `
+        <div class="px-4 py-3 text-white bg-amber-600">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold">★ 好去處精選清單（共 ${filtered.length} 項）</span>
+            <span class="text-[11px] bg-white/20 px-2 py-0.5 rounded-md">隨時可擴充</span>
+          </div>
+          <p class="text-xs text-amber-100 mt-0.5">涵蓋北京必去景點、胡同公園及地道美食</p>
+        </div>
+        <div class="p-2.5 bg-slate-50 border-b border-slate-200 flex gap-1.5 overflow-x-auto no-scrollbar">
+          ${catButtons}
+        </div>
+        <div>${listHTML}</div>
+      `;
+      container.appendChild(card);
+    }
+
+    // ===========================
+    // 6. 互動邏輯
+    // ===========================
+    function setFilter(filterKey) {
+      currentFilter = filterKey;
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const key = btn.getAttribute('data-filter');
+        if (key === filterKey) {
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-400', 'scale-[1.03]');
+        } else {
+          btn.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-400', 'scale-[1.03]');
+        }
+      });
+
+      if (filterKey === 'favs') {
+        // 隱藏每日行程，顯示「好去處」
+        TRIP_DAYS.forEach(d => {
+          if (map.hasLayer(dayLayerGroups[d.key])) map.removeLayer(dayLayerGroups[d.key]);
+        });
+        renderItinerary('favs');
+        return;
+      }
+
+      // 隱藏「好去處」圖層，顯示指定行程
+      if (map.hasLayer(favLayerGroup)) map.removeLayer(favLayerGroup);
+
+      const boundsCoords = [];
+      TRIP_DAYS.forEach(day => {
+        const group = dayLayerGroups[day.key];
+        if (filterKey === 'all' || filterKey === day.key) {
+          if (!map.hasLayer(group)) map.addLayer(group);
+          day.stops.forEach(s => boundsCoords.push(s.coords));
+        } else {
+          if (map.hasLayer(group)) map.removeLayer(group);
+        }
+      });
+
+      if (boundsCoords.length > 0) {
+        map.fitBounds(L.latLngBounds(boundsCoords), { padding: [45, 45], maxZoom: 13 });
+      }
+
+      renderItinerary(filterKey);
+    }
+
+    window.setFavCategory = function(cat) {
+      currentFavCategory = cat;
+      renderFavoritesPanel();
+    };
+
+    window.focusStop = function(stopId) {
+      const ref = markersById[stopId];
+      if (!ref) return;
+      if (currentFilter !== 'all' && currentFilter !== ref.dayKey) {
+        setFilter(ref.dayKey);
+      }
+      map.flyTo(ref.coords, 14, { duration: 0.7 });
+      setTimeout(() => ref.marker.openPopup(), 720);
+    };
+
+    window.focusFav = function(favId) {
+      const ref = favMarkersById[favId];
+      if (!ref) return;
+      map.flyTo(ref.fav.coords, 14, { duration: 0.7 });
+      setTimeout(() => ref.marker.openPopup(), 720);
+    };
+
+    window.focusHotel = function() {
+      map.flyTo(HOTEL_DATA.coords, 15, { duration: 0.7 });
+      setTimeout(() => hotelMarker.openPopup(), 720);
+    };
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter')));
+    });
+
+    window.onload = function() {
+      setFilter('all');
+      setTimeout(() => map.invalidateSize(), 200);
+    };
+    window.addEventListener('resize', () => map.invalidateSize());
+  </script>
+</body>
+</html>
